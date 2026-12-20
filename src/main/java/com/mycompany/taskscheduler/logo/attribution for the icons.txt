@@ -1,0 +1,13 @@
+website: https://www.flaticon.com/stickers-pack/olympics-15374835
+
+logo: a href=httpswww.flaticon.comfree-stickerswrite title=write stickersWrite stickers created by Stickers - Flaticona
+
+physics: <a href="https://www.flaticon.com/free-stickers/physics" title="physics stickers">Physics stickers created by Stickers - Flaticon</a>
+
+chill-out3: <a href="https://www.flaticon.com/free-stickers/chill-out" title="chill out stickers">Chill out stickers created by Stickers - Flaticon</a>
+
+surprise: <a href="https://www.flaticon.com/free-stickers/amazed" title="amazed stickers">Amazed stickers created by Stickers - Flaticon</a>
+
+relax: <a href="https://www.flaticon.com/free-stickers/chill-out" title="chill out stickers">Chill out stickers created by Stickers - Flaticon</a>
+
+break-time: <a href="https://www.flaticon.com/free-stickers/break-time" title="break time stickers">Break time stickers created by Stickers - Flaticon</a>
