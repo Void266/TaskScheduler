@@ -28,6 +28,11 @@ Stop alarm dismisses the current alert and resumes the countdown if enabled.
 With background operation enabled, closing the window leaves the app in the
 system tray. Use the tray menu's Exit to stop reminders.
 
+Launching Task Scheduler again restores the existing window. The running
+instance continues to manage the countdown and reminders, preventing duplicate
+timers. Exit older versions before launching the updated app.
+
+
 Requirements: JDK 25 and Maven 3.9+.
 
 Tasks have separate start and end dates, so a block can continue past midnight.
@@ -70,7 +75,7 @@ From PowerShell in this project folder, run:
 powershell -ExecutionPolicy Bypass -File .\package-desktop-app.ps1
 ```
 
-The script builds a Windows app image with a bundled Java runtime and the project logo, then creates a desktop shortcut. JDK 25, Maven, and Windows are required. Re-run after changing the project to refresh the app image and shortcut.
+The script builds a Windows app image in `dist/TaskScheduler` with a bundled Java runtime and the project logo, then creates a desktop shortcut. Maven's `clean` removes `target` and leaves the installed image intact. Close TaskScheduler before rebuilding the desktop image. JDK 25, Maven, and Windows are required.
 
 
 ## Download and use on Windows
@@ -83,7 +88,7 @@ Java installation is unnecessary.
 
 ## Publish a GitHub release
 
-After packaging, zip the complete `target/desktop-app/TaskScheduler` folder as
+After packaging, zip the complete `dist/TaskScheduler` folder as
 `TaskScheduler-Windows-x64.zip`. Create a release in GitHub under **Releases**
 and attach the ZIP as a release asset. Users can download it there. Commit the
 source and packaging script to the repository. Generated files under `target`

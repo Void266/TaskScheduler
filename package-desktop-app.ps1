@@ -5,7 +5,7 @@ $targetDirectory = Join-Path $projectDirectory "target"
 $inputDirectory = Join-Path $targetDirectory "desktop-app-input"
 $dependencyDirectory = Join-Path $inputDirectory "lib"
 $builtDependencies = Join-Path $targetDirectory "dependency"
-$outputRoot = Join-Path $targetDirectory "desktop-app"
+$outputRoot = Join-Path $projectDirectory "dist"
 $appImageDirectory = Join-Path $outputRoot "TaskScheduler"
 $mainJar = "task-scheduler-1.0.0.jar"
 $logoIcon = Join-Path $projectDirectory "src\main\resources\com\mycompany\taskscheduler\logo\Logo.ico"
@@ -38,7 +38,7 @@ try {
     $appJar = Join-Path $targetDirectory $mainJar
     if (-not (Test-Path -LiteralPath $appJar)) { throw "The packaged application JAR was not created: $appJar" }
     $targetFullPath = [System.IO.Path]::GetFullPath($targetDirectory).TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
-    foreach ($generatedPath in @($inputDirectory,$outputRoot)) {
+    foreach ($generatedPath in @($inputDirectory)) {
         $generatedFullPath = [System.IO.Path]::GetFullPath($generatedPath)
         if (-not $generatedFullPath.StartsWith($targetFullPath,[System.StringComparison]::OrdinalIgnoreCase)) { throw "Refusing to remove a path outside the project target directory: $generatedFullPath" }
     }
@@ -47,9 +47,12 @@ try {
     Copy-Item -LiteralPath $appJar -Destination (Join-Path $inputDirectory $mainJar)
     if (Test-Path -LiteralPath $builtDependencies) { Copy-Item -Path (Join-Path $builtDependencies "*.jar") -Destination $dependencyDirectory -Force }
 
-    if (Test-Path -LiteralPath $outputRoot) {
-        Get-ChildItem -LiteralPath $outputRoot -Recurse -Force -File | Where-Object { $_.IsReadOnly } | ForEach-Object { $_.IsReadOnly = $false }
-        Remove-Item -LiteralPath $outputRoot -Recurse -Force
+    $expectedImage = [System.IO.Path]::GetFullPath((Join-Path $projectDirectory "dist\TaskScheduler"))
+    if ([System.IO.Path]::GetFullPath($appImageDirectory) -ne $expectedImage) { throw "Unexpected app image path." }
+    if (Test-Path -LiteralPath $appImageDirectory) {
+        Get-ChildItem -LiteralPath $appImageDirectory -Recurse -Force -File | Where-Object { $_.IsReadOnly } | ForEach-Object { $_.IsReadOnly = $false }
+        try { Remove-Item -LiteralPath $appImageDirectory -Recurse -Force }
+        catch { throw "Close the TaskScheduler desktop app before replacing its package. $($_.Exception.Message)" }
     }
     New-Item -ItemType Directory -Path $outputRoot -Force | Out-Null
     if (-not (Get-ChildItem -LiteralPath $dependencyDirectory -Filter "*.jar")) { throw "No runtime dependency JARs were copied into $dependencyDirectory" }

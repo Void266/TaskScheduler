@@ -13,6 +13,7 @@ import java.awt.Insets;
 import java.awt.GridLayout;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.temporal.TemporalAdjusters;
 import java.time.format.DateTimeFormatter;
@@ -58,7 +59,7 @@ public final class ScheduleFrame extends JFrame {
             menu.show(reports,0,reports.getHeight());});
         search.addActionListener(e->openSearch());undo.addActionListener(e->undoDelete());
         history.addActionListener(e->ReminderHistoryDialog.show(this));
-        prev.addActionListener(e->{monday=monday.minusWeeks(1);load();});next.addActionListener(e->{monday=monday.plusWeeks(1);load();});today.addActionListener(e->{monday=LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));load();});add.addActionListener(e->{LocalDate day=advanced?monday.plusDays(selectedDayIndex):LocalDate.now();List<LocalTime> times=advanced?advancedTimes(selectedDayIndex):List.of(firstTime);edit(null,day,times.isEmpty()?firstTime:times.get(0));});settings.addActionListener(e->openSettings());clear.addActionListener(e->openClearDialog());
+        prev.addActionListener(e->{monday=monday.minusWeeks(1);load();});next.addActionListener(e->{monday=monday.plusWeeks(1);load();});today.addActionListener(e->{monday=LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));load();});add.addActionListener(e->{LocalDateTime now=LocalDateTime.now().withSecond(0).withNano(0);edit(null,now.toLocalDate(),now.toLocalTime());});settings.addActionListener(e->openSettings());clear.addActionListener(e->openClearDialog());
         addRow.addActionListener(e->changeRows(1));removeRow.addActionListener(e->changeRows(-1));
         navigation.setOpaque(false);controls.setOpaque(false);leftControls.setOpaque(false);rightControls.setOpaque(false);page.setLayout(new BorderLayout(8,8));scheduleScroll.setOpaque(false);scheduleScroll.getViewport().setOpaque(false);grid.setOpaque(false);status.setOpaque(false);applyTheme();grid.setBorder(BorderFactory.createEmptyBorder(4,4,4,4));scheduleScroll.getVerticalScrollBar().setUnitIncrement(48);scheduleScroll.getVerticalScrollBar().setBlockIncrement(240);scheduleScroll.getHorizontalScrollBar().setUnitIncrement(96);scheduleScroll.getHorizontalScrollBar().setBlockIncrement(320);top.setLayout(new BorderLayout());top.add(new WindowTitleBar(this),BorderLayout.NORTH);top.add(nav,BorderLayout.CENTER);page.add(top,BorderLayout.NORTH);page.add(scheduleScroll,BorderLayout.CENTER);status.setBorder(BorderFactory.createEmptyBorder(4,8,8,8));page.add(status,BorderLayout.SOUTH);setContentPane(page);WindowTitleBar.enableResize(this,page);
         Dimension screen=java.awt.GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds().getSize();
